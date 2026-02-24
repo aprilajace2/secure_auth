@@ -1,0 +1,227 @@
+/* ============================================================
+   css/auth.css — Styles for register.php & login.php
+   Design: refined dark luxury — deep navy, gold accents
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+/* ---------- Reset & tokens ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg:         #0b0e1a;
+    --surface:    #111827;
+    --surface2:   #1a2236;
+    --border:     #243047;
+    --gold:       #c9a84c;
+    --gold-light: #e8c97a;
+    --text:       #e8ecf4;
+    --text-muted: #7a8aaa;
+    --error:      #e05c5c;
+    --success:    #4cae8a;
+    --radius:     12px;
+    --shadow:     0 24px 64px rgba(0,0,0,0.55);
+    --transition: 0.2s ease;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 110%, rgba(17,24,39,0.9) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+}
+
+/* ---------- Card ---------- */
+.auth-container {
+    width: 100%;
+    max-width: 460px;
+}
+
+.auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem 2.75rem;
+    box-shadow: var(--shadow);
+    animation: cardIn 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ---------- Brand ---------- */
+.auth-brand { text-align: center; margin-bottom: 2rem; }
+
+.brand-icon {
+    font-size: 2.5rem;
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    filter: drop-shadow(0 0 12px rgba(201,168,76,0.4));
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1);    filter: drop-shadow(0 0 12px rgba(201,168,76,0.35)); }
+    50%      { transform: scale(1.06); filter: drop-shadow(0 0 20px rgba(201,168,76,0.6)); }
+}
+
+.auth-brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+.brand-tagline { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+
+/* ---------- Alerts ---------- */
+.alert {
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.alert-error {
+    background: rgba(224,92,92,0.1);
+    border: 1px solid rgba(224,92,92,0.35);
+    color: #f09090;
+}
+
+.alert-success {
+    background: rgba(76,174,138,0.1);
+    border: 1px solid rgba(76,174,138,0.35);
+    color: #7dd8b5;
+}
+
+.alert-success a { color: var(--gold-light); }
+
+.error-item + .error-item { margin-top: 0.3rem; }
+
+/* ---------- Form ---------- */
+.form-group { margin-bottom: 1.35rem; }
+
+label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    -webkit-appearance: none;
+}
+
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+}
+
+input.input-error { border-color: var(--error); }
+input.input-valid { border-color: var(--success); }
+
+.password-wrapper { position: relative; }
+.password-wrapper input { padding-right: 3rem; }
+
+.toggle-pw {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-muted);
+    padding: 0.25rem;
+    line-height: 1;
+    transition: color var(--transition);
+}
+.toggle-pw:hover { color: var(--gold-light); }
+
+/* Strength meter */
+.strength-meter {
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+/* Field hints & errors */
+.field-hint  { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; display: block; }
+.field-error { font-size: 0.78rem; color: var(--error);      margin-top: 0.3rem; display: block; min-height: 1em; }
+
+/* ---------- Submit button ---------- */
+.btn-primary {
+    width: 100%;
+    padding: 0.85rem;
+    margin-top: 0.5rem;
+    background: linear-gradient(135deg, var(--gold) 0%, #a87c2e 100%);
+    color: #1a1200;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: filter var(--transition), transform var(--transition);
+    position: relative;
+}
+
+.btn-primary:hover  { filter: brightness(1.12); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); filter: brightness(0.97); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ---------- Auth switch link ---------- */
+.auth-switch {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+.auth-switch a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 500;
+}
+.auth-switch a:hover { text-decoration: underline; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+    .auth-card { padding: 2rem 1.5rem; }
+}

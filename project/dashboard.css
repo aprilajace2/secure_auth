@@ -1,0 +1,154 @@
+/* ============================================================
+   css/dashboard.css — Styles for dashboard.php
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg:       #0b0e1a;
+    --surface:  #111827;
+    --surface2: #1a2236;
+    --border:   #243047;
+    --gold:     #c9a84c;
+    --gold-l:   #e8c97a;
+    --text:     #e8ecf4;
+    --muted:    #7a8aaa;
+    --success:  #4cae8a;
+    --radius:   14px;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    background-image: radial-gradient(ellipse 80% 50% at 20% -10%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.topbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold-l);
+    letter-spacing: -0.01em;
+}
+
+.topbar-user { display: flex; align-items: center; gap: 1rem; }
+
+.user-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-logout:hover { border-color: var(--gold); color: var(--gold-l); }
+
+/* ---------- Main ---------- */
+.dashboard-main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    animation: fadeIn 0.4s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.dash-header { margin-bottom: 2.5rem; }
+.dash-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.dash-subtitle { color: var(--muted); margin-top: 0.4rem; font-size: 0.95rem; }
+
+/* ---------- Cards grid ---------- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    display: flex;
+    gap: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.info-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-2px); }
+
+.card-icon { font-size: 1.75rem; flex-shrink: 0; }
+
+.card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--gold-l);
+}
+
+.info-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+.info-table th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 400;
+    padding: 0.3rem 0.6rem 0.3rem 0;
+    width: 45%;
+    white-space: nowrap;
+}
+.info-table td { color: var(--text); padding: 0.3rem 0; word-break: break-all; }
+
+/* Security checklist card */
+.security-summary { grid-column: 1 / -1; }
+
+.checklist {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.4rem 1.5rem;
+    font-size: 0.87rem;
+}
+.checklist li { color: var(--text); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .topbar        { padding: 0.75rem 1rem; }
+    .dashboard-main { padding: 2rem 1rem; }
+    .info-card     { flex-direction: column; }
+}
